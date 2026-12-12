@@ -20,3 +20,21 @@ define_ruler_deng_qinwen = {
 		mil = 2
 	}
 }
+define_explorer_wan_fuyao = {
+	define_explorer = {
+		name = "万辅瑶"
+		fire = 5
+		shock = 6
+		manuever = 6
+		siege = 4
+	}
+} 
+define_admiral_wan_fuyao = {
+	define_admiral = {
+		name = "万辅瑶"
+		fire = 5
+		shock = 6
+		manuever = 6
+		siege = 4
+	}
+} 

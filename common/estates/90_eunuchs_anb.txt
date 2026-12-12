@@ -8,7 +8,7 @@ estate_eunuchs_anb = {
 	
 	# If true, country will get estate
 	trigger = {
-		always = no
+		has_country_flag = YE_active_estate_eunuchs_anb_flag
 		# OR = {
 		# 	has_government_attribute = enables_estate_eunuchs_anb
 		# 	AND = {
@@ -26,8 +26,8 @@ estate_eunuchs_anb = {
 		# 	has_reform = feiten_silken_jellyfish_council
 		# 	NOT = { has_government_attribute = is_merchant_republic }
 		# }
-		# NOT = { is_revolutionary_republic_trigger = yes }
-		# NOT = { is_revolutionary_monarchy_trigger = yes }
+		NOT = { is_revolutionary_republic_trigger = yes }
+		NOT = { is_revolutionary_monarchy_trigger = yes }
 		# OR = {
 		# 	NOT = { has_country_flag = has_vampires_estate }
 		# 	has_government_attribute = can_have_eunuchs_with_vampires

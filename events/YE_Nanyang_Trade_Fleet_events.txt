@@ -32,7 +32,7 @@ province_event = { #0 事件跳转
 				YE_NTF_trigger_home_country_events = yes
 			}
 			event_target:NTF_next_prov = {
-				province_event = { id = YE_NTF.16 days = 60 }
+				province_event = { id = YE_NTF.10 days = 60 }
 			}
 		}
 				
@@ -55,6 +55,10 @@ province_event = { #1 第零次船队返航
 	option = {
 		name = YE_NTF.1.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_navy_tradition = 80
+			create_explorer = { tradition = 100 }
+		}
 		set_province_flag = NTF_origin_flag
 		add_permanent_province_modifier = {
 			name = NTF_origin
@@ -91,104 +95,168 @@ country_event = { #2 阳洲贸易船队-启航准备  #事件链完成后再消�
 	option = { # 启航
 		name = YE_NTF.2.a
 		ai_chance = { factor = 1 }
-		clr_country_flag = NTF_hide_decision_flag
-		set_global_flag = NTF_in_progress_gflag
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_country_flag = NTF_c1_flag
+						years_of_income = 1
+					}
+					AND = {
+						has_country_flag = NTF_c2_flag
+						years_of_income = 2
+					}
+					AND = {
+						has_country_flag = NTF_c3_flag
+						years_of_income = 3
+					}
+				}
+				OR = {
+					has_country_flag = NTF_d1_flag
+					has_country_flag = NTF_d2_flag
+					has_country_flag = NTF_d3_flag
+					has_country_flag = NTF_d4_flag
+					has_country_flag = NTF_d5_flag
+				}
+				OR = {
+					has_country_flag = NTF_e1_flag
+					has_country_flag = NTF_e2_flag
+					has_country_flag = NTF_e3_flag
+					has_country_flag = NTF_e4_flag
+					has_country_flag = NTF_e5_flag
+					has_country_flag = NTF_e6_flag
+					has_country_flag = NTF_e7_flag
+					has_country_flag = NTF_e8_flag
+				}
+				
+			}
+			clr_country_flag = NTF_hide_decision_flag
+			set_global_flag = NTF_in_progress_gflag
 
-		if = { # 资金
-			limit = { has_country_flag = NTF_c1_flag }
-			set_global_flag = NTF_c1_gflag
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_c2_flag }
-			set_global_flag = NTF_c2_gflag
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_c3_flag }
-			set_global_flag = NTF_c3_gflag
-		}
+			if = { # 资金
+				limit = { has_country_flag = NTF_c1_flag }
+				set_global_flag = NTF_c1_gflag
+				add_years_of_income = -1
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_c2_flag }
+				set_global_flag = NTF_c2_gflag
+				add_years_of_income = -2
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_c3_flag }
+				set_global_flag = NTF_c3_gflag
+				add_years_of_income = -3
+			}
 
-		if = { # 目的
-			limit = { has_country_flag = NTF_d1_flag }
-			set_global_flag = NTF_d1_gflag
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_d2_flag }
-			set_global_flag = NTF_d2_gflag
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_d3_flag }
-			set_global_flag = NTF_d3_gflag
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_d4_flag }
-			set_global_flag = NTF_d4_gflag
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_d5_flag }
-			set_global_flag = NTF_d5_gflag
-		}
+			if = { # 目的
+				limit = { has_country_flag = NTF_d1_flag }
+				set_global_flag = NTF_d1_gflag
+				add_country_modifier = {
+					name = NTF_d1
+					duration = 3650
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_d2_flag }
+				set_global_flag = NTF_d2_gflag
+				add_country_modifier = {
+					name = NTF_d2
+					duration = 3650
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_d3_flag }
+				set_global_flag = NTF_d3_gflag
+				add_country_modifier = {
+					name = NTF_d3
+					duration = 3650
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_d4_flag }
+				set_global_flag = NTF_d4_gflag
+				add_country_modifier = {
+					name = NTF_d4
+					duration = 3650
+				}
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_d5_flag }
+				set_global_flag = NTF_d5_gflag
+				add_country_modifier = {
+					name = NTF_d5
+					duration = 3650
+				}
+			}
 
-		if = { # 路线
-			limit = { has_country_flag = NTF_e1_flag }
-			set_global_flag = NTF_e1_gflag
-			4884 = { province_event = { id = YE_NTF.4 } }
+			if = { # 航线
+				limit = { has_country_flag = NTF_e1_flag }
+				set_global_flag = NTF_e1_gflag
+				4884 = { province_event = { id = YE_NTF.4 } }
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_e2_flag }
+				set_global_flag = NTF_e2_gflag
+				4879 = { province_event = { id = YE_NTF.4 } }
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_e3_flag }
+				set_global_flag = NTF_e3_gflag
+				4879 = { province_event = { id = YE_NTF.4 } }
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_e4_flag }
+				set_global_flag = NTF_e4_gflag
+				4879 = { province_event = { id = YE_NTF.4 } }
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_e5_flag }
+				set_global_flag = NTF_e5_gflag
+				4879 = { province_event = { id = YE_NTF.4 } }
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_e6_flag }
+				set_global_flag = NTF_e6_gflag
+				4879 = { province_event = { id = YE_NTF.4 } }
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_e7_flag }
+				set_global_flag = NTF_e7_gflag
+				4879 = { province_event = { id = YE_NTF.4 } }
+			}
+			else_if = {
+				limit = { has_country_flag = NTF_e8_flag }
+				set_global_flag = NTF_e8_gflag
+				4884 = { province_event = { id = YE_NTF.4 } }
+			}
+				
 		}
-		else_if = {
-			limit = { has_country_flag = NTF_e2_flag }
-			set_global_flag = NTF_e2_gflag
-			4879 = { province_event = { id = YE_NTF.4 } }
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_e3_flag }
-			set_global_flag = NTF_e3_gflag
-			4879 = { province_event = { id = YE_NTF.4 } }
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_e4_flag }
-			set_global_flag = NTF_e4_gflag
-			4879 = { province_event = { id = YE_NTF.4 } }
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_e5_flag }
-			set_global_flag = NTF_e5_gflag
-			4879 = { province_event = { id = YE_NTF.4 } }
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_e6_flag }
-			set_global_flag = NTF_e6_gflag
-			4879 = { province_event = { id = YE_NTF.4 } }
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_e7_flag }
-			set_global_flag = NTF_e7_gflag
-			4879 = { province_event = { id = YE_NTF.4 } }
-		}
-		else_if = {
-			limit = { has_country_flag = NTF_e8_flag }
-			set_global_flag = NTF_e8_gflag
-			4884 = { province_event = { id = YE_NTF.4 } }
+		else = {
+			custom_tooltip = YE_NTF_2_cannot_start_tooltip
+			clr_country_flag = NTF_hide_decision_flag
 		}
 	}
 	option = { # 取消
 		name = YE_NTF.2.b
-		ai_chance = { factor = 1 }
+		ai_chance = { factor = 0 }
 		clr_country_flag = NTF_hide_decision_flag
 	}
 	option = { # 资金
 		name = YE_NTF.2.c
-		ai_chance = { factor = 1 }
+		ai_chance = { factor = 0 }
 		set_country_flag = NTF_setting_c_flag
 		country_event = { id = YE_NTF.3 }
 	}
 	option = { # 目的 利润-间谍-宗教-文化-声誉
 		name = YE_NTF.2.d
-		ai_chance = { factor = 1 }
+		ai_chance = { factor = 0 }
 		set_country_flag = NTF_setting_d_flag
 		country_event = { id = YE_NTF.3 }
 	}
 	option = { # 终点选择+时间预估
 		name = YE_NTF.2.e
-		ai_chance = { factor = 1 }		
+		ai_chance = { factor = 0 }		
 		set_country_flag = NTF_setting_e_flag
 		country_event = { id = YE_NTF.3 }
 	}
@@ -198,7 +266,20 @@ country_event = { #2 阳洲贸易船队-启航准备  #事件链完成后再消�
 country_event = { #3 阳洲贸易船队-设置
 	id = YE_NTF.3
 	title = YE_NTF.3.T
-	desc = YE_NTF.3.D
+
+	desc = {
+		trigger = { has_country_flag = NTF_setting_c_flag }
+		desc = YE_NTF.3.Dc
+	}
+	desc = {
+		trigger = { has_country_flag = NTF_setting_d_flag }
+		desc = YE_NTF.3.Dd
+	}
+	desc = {
+		trigger = { has_country_flag = NTF_setting_e_flag }
+		desc = YE_NTF.3.De
+	}
+
 	picture = BAD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
@@ -220,7 +301,7 @@ country_event = { #3 阳洲贸易船队-设置
 		name = YE_NTF.3.z 
 		ai_chance = { factor = 1 }
 	}
-	option = { # 0.5年收入
+	option = { # 1年收入
 		name = YE_NTF.3.c1
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_c_flag }
@@ -228,7 +309,7 @@ country_event = { #3 阳洲贸易船队-设置
 		clr_country_flag = NTF_c3_flag
 		set_country_flag = NTF_c1_flag
 	}
-	option = { # 0.75年收入
+	option = { # 2年收入
 		name = YE_NTF.3.c2
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_c_flag }
@@ -236,7 +317,7 @@ country_event = { #3 阳洲贸易船队-设置
 		clr_country_flag = NTF_c3_flag
 		set_country_flag = NTF_c2_flag
 	}
-	option = { # 1年收入
+	option = { # 3年收入
 		name = YE_NTF.3.c3
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_c_flag }
@@ -245,7 +326,7 @@ country_event = { #3 阳洲贸易船队-设置
 		set_country_flag = NTF_c3_flag
 	}
 
-	option = { # 目的1
+	option = { # 目的1 利润
 		name = YE_NTF.3.d1
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_d_flag }
@@ -254,8 +335,15 @@ country_event = { #3 阳洲贸易船队-设置
 		clr_country_flag = NTF_d4_flag
 		clr_country_flag = NTF_d5_flag
 		set_country_flag = NTF_d1_flag
+		custom_tooltip = YE_NTF_d_effect_preview_tooltip
+		tooltip = {
+			add_country_modifier = {
+				name = NTF_d1
+				duration = 3650
+			}
+		}
 	}
-	option = { # 目的2
+	option = { # 目的2 间谍
 		name = YE_NTF.3.d2
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_d_flag }
@@ -264,8 +352,15 @@ country_event = { #3 阳洲贸易船队-设置
 		clr_country_flag = NTF_d4_flag
 		clr_country_flag = NTF_d5_flag
 		set_country_flag = NTF_d2_flag
+		custom_tooltip = YE_NTF_d_effect_preview_tooltip
+		tooltip = {
+			add_country_modifier = {
+				name = NTF_d2
+				duration = 3650
+			}
+		}
 	}
-	option = { # 目的3
+	option = { # 目的3 宗教
 		name = YE_NTF.3.d3
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_d_flag }
@@ -274,8 +369,15 @@ country_event = { #3 阳洲贸易船队-设置
 		clr_country_flag = NTF_d4_flag
 		clr_country_flag = NTF_d5_flag
 		set_country_flag = NTF_d3_flag
+		custom_tooltip = YE_NTF_d_effect_preview_tooltip
+		tooltip = {
+			add_country_modifier = {
+				name = NTF_d3
+				duration = 3650
+			}
+		}
 	}
-	option = { # 目的4
+	option = { # 目的4 文化
 		name = YE_NTF.3.d4
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_d_flag }
@@ -284,8 +386,15 @@ country_event = { #3 阳洲贸易船队-设置
 		clr_country_flag = NTF_d1_flag
 		clr_country_flag = NTF_d5_flag
 		set_country_flag = NTF_d4_flag
+		custom_tooltip = YE_NTF_d_effect_preview_tooltip
+		tooltip = {
+			add_country_modifier = {
+				name = NTF_d4
+				duration = 3650
+			}
+		}
 	}
-	option = { # 目的5
+	option = { # 目的5 声誉
 		name = YE_NTF.3.d5
 		ai_chance = { factor = 1 }
 		trigger = { has_country_flag = NTF_setting_d_flag }
@@ -294,12 +403,26 @@ country_event = { #3 阳洲贸易船队-设置
 		clr_country_flag = NTF_d4_flag
 		clr_country_flag = NTF_d1_flag
 		set_country_flag = NTF_d5_flag
+		custom_tooltip = YE_NTF_d_effect_preview_tooltip
+		tooltip = {
+			add_country_modifier = {
+				name = NTF_d5
+				duration = 3650
+			}
+		}
 	}
 
 	option = { # 终点1-罗祆航线
 		name = YE_NTF.3.e1
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_luoxian = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		
 		set_country_flag = NTF_e1_flag
 		clr_country_flag = NTF_e2_flag
@@ -313,7 +436,14 @@ country_event = { #3 阳洲贸易船队-设置
 	option = { # 终点2-
 		name = YE_NTF.3.e2
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_menji = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		clr_country_flag = NTF_e1_flag
 		set_country_flag = NTF_e2_flag
 		clr_country_flag = NTF_e3_flag
@@ -326,7 +456,14 @@ country_event = { #3 阳洲贸易船队-设置
 	option = { # 终点3
 		name = YE_NTF.3.e3
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_xiangyang = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		clr_country_flag = NTF_e1_flag
 		clr_country_flag = NTF_e2_flag
 		set_country_flag = NTF_e3_flag
@@ -339,7 +476,14 @@ country_event = { #3 阳洲贸易船队-设置
 	option = { # 终点4
 		name = YE_NTF.3.e4
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_haijin = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		clr_country_flag = NTF_e1_flag
 		clr_country_flag = NTF_e2_flag
 		clr_country_flag = NTF_e3_flag
@@ -352,7 +496,14 @@ country_event = { #3 阳洲贸易船队-设置
 	option = { # 终点5
 		name = YE_NTF.3.e5
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_ardimida = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		clr_country_flag = NTF_e1_flag
 		clr_country_flag = NTF_e2_flag
 		clr_country_flag = NTF_e3_flag
@@ -365,7 +516,14 @@ country_event = { #3 阳洲贸易船队-设置
 	option = { # 终点6
 		name = YE_NTF.3.e6
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_azhalazi = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		clr_country_flag = NTF_e1_flag
 		clr_country_flag = NTF_e2_flag
 		clr_country_flag = NTF_e3_flag
@@ -378,7 +536,14 @@ country_event = { #3 阳洲贸易船队-设置
 	option = { # 终点7
 		name = YE_NTF.3.e7
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_west_yinxia = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		clr_country_flag = NTF_e1_flag
 		clr_country_flag = NTF_e2_flag
 		clr_country_flag = NTF_e3_flag
@@ -391,7 +556,14 @@ country_event = { #3 阳洲贸易船队-设置
 	option = { # 终点8
 		name = YE_NTF.3.e8
 		ai_chance = { factor = 1 }
-		trigger = { has_country_flag = NTF_setting_e_flag }
+		trigger = { 
+			has_country_flag = NTF_setting_e_flag 
+			NTF_route_dananyang = {
+				type = all
+				is_city = yes
+				owner = { is_migratory_tribe = no }
+			}
+		}
 		clr_country_flag = NTF_e1_flag
 		clr_country_flag = NTF_e2_flag
 		clr_country_flag = NTF_e3_flag
@@ -443,10 +615,108 @@ province_event = { #10 抵港
 
 	trigger = {
 	}
-	
+	immediate = {
+		YE_NTF_save_origin_as_event_target = yes
+		hidden_effect = {
+			random_list = {
+				25 = {
+					event_target:NTF_home_prov = {
+						change_variable = {
+							which = NTF_income_modi 
+							value = 0.03
+						}
+					}
+					set_variable = {
+						which = NTF_income_modi
+						value = 3
+					}
+				}
+				30 = {
+					event_target:NTF_home_prov = {
+						change_variable = {
+							which = NTF_income_modi 
+							value = 0.02
+						}
+					}
+					set_variable = {
+						which = NTF_income_modi
+						value = 2
+					}
+				}
+				25 = {
+					event_target:NTF_home_prov = {
+						change_variable = {
+							which = NTF_income_modi 
+							value = 0.01
+						}
+					}
+					set_variable = {
+						which = NTF_income_modi
+						value = 1
+					}
+				}
+				13 = {
+					event_target:NTF_home_prov = {
+						change_variable = {
+							which = NTF_income_modi 
+							value = 0
+						}
+					}
+					set_variable = {
+						which = NTF_income_modi
+						value = 0
+					}
+				}
+				4 = {
+					event_target:NTF_home_prov = {
+						change_variable = {
+							which = NTF_income_modi 
+							value = -0.01
+						}
+					}
+					set_variable = {
+						which = NTF_income_modi
+						value = -1
+					}
+				}
+				3 = {
+					event_target:NTF_home_prov = {
+						change_variable = {
+							which = NTF_income_modi 
+							value = -0.02
+						}
+					}
+					set_variable = {
+						which = NTF_income_modi
+						value = -2
+					}
+				}
+			}
+		}
+	}
 	option = {
 		name = YE_NTF.10.a
 		ai_chance = { factor = 1 }
+		add_permanent_province_modifier = {
+			name = NTF_port
+			duration = 3650
+		}
+		if = {
+			limit = { province_has_center_of_trade_of_level = 3 }
+			owner = { add_treasury = 300 }
+		}
+		else_if = {
+			limit = { province_has_center_of_trade_of_level = 2 }
+			owner = { add_treasury = 200 }
+		}
+		else_if = {
+			limit = { province_has_center_of_trade_of_level = 1 }
+			owner = { add_treasury = 150 }
+		}
+		else = {
+			owner = { add_treasury = 100 }
+		}
+		custom_tooltip = YE_NTF_10_a_tooltip
 	}
 
 	after = {
@@ -454,7 +724,6 @@ province_event = { #10 抵港
 		YE_NTF_trigger_prov_events = yes
 	}
 }
-
 
 province_event = { #16 人鱼命案
 	id = YE_NTF.16
@@ -467,13 +736,22 @@ province_event = { #16 人鱼命案
 	trigger = {
 	}
 	
-	option = {
+	option = { # 赔偿
 		name = YE_NTF.16.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_treasury = -25
+		}
+	}
+	option = { # 不管
+		name = YE_NTF.16.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = -10
+		}
 	}
 
 	after = {
-		province_event = { id = YE_NTF.0 days = 1 }
 	}
 }
 
@@ -488,9 +766,20 @@ province_event = { #17 水手上岸
 	trigger = {
 	}
 	
-	option = {
+	option = { # 强化治安
 		name = YE_NTF.17.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_treasury = -25
+			add_prestige = 10
+		}
+	}
+	option = { # 赶走他们
+		name = YE_NTF.17.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_dip_power = -10
+		}
 	}
 
 }
@@ -506,9 +795,20 @@ province_event = { #18 以物易物
 	trigger = {
 	}
 	
-	option = {
+	option = { # 接受
 		name = YE_NTF.18.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_treasury = 30
+		}
+	}
+	option = { # 只收钱币
+		name = YE_NTF.18.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_mercantilism = 1
+			add_prestige = 10
+		}
 	}
 
 }
@@ -524,9 +824,20 @@ province_event = { #19 洋钱
 	trigger = {
 	}
 	
-	option = {
+	option = { # 收
 		name = YE_NTF.19.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_treasury = 25
+		}
+	}
+	option = { # 不收
+		name = YE_NTF.19.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_mercantilism = 1
+			add_prestige = 10
+		}
 	}
 
 }
@@ -540,13 +851,17 @@ province_event = { #20 港口狭小
 	is_triggered_only = yes
 
 	trigger = {
+		province_has_center_of_trade_of_level = 1
+		NOT = { province_has_center_of_trade_of_level = 2 }
 	}
 	
-	option = {
+	option = { # 
 		name = YE_NTF.20.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = -5
+		}
 	}
-
 }
 
 province_event = { #21 繁荣一时
@@ -563,8 +878,18 @@ province_event = { #21 繁荣一时
 	option = {
 		name = YE_NTF.21.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = -20
+			add_years_of_income = 0.5
+		}
 	}
-
+	option = {
+		name = YE_NTF.21.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_years_of_income = 0.2
+		}
+	}
 }
 
 province_event = { #22 异域信仰 # 转变宗教
@@ -575,17 +900,37 @@ province_event = { #22 异域信仰 # 转变宗教
 
 	is_triggered_only = yes
 
-	trigger = {
+	trigger = { # 写在脚本里
 	}
-	
+	immediate = {
+		YE_NTF_save_origin_as_event_target = yes
+	}
 	option = {
 		name = YE_NTF.22.a
-		ai_chance = { factor = 1 }
+		ai_chance = { 
+			factor = 100
+			modifier = {
+				factor = 0.02
+				NOT = { has_global_flag = NTF_d3_gflag }
+			}
+		}
+		change_religion = event_target:NTF_home_prov
+		add_permanent_province_modifier = {
+			name = NTF_halessi_religious_community
+			duration = 10950
+		}
 	}
-
+	option = {
+		name = YE_NTF.22.b
+		ai_chance = { factor = 20 }
+		owner = {
+			add_prestige = 5
+		}
+		
+	}
 }
 
-province_event = { #23 生根发芽 # +宗教中心
+province_event = { #23 生根发芽 # 区域信仰转变
 	id = YE_NTF.23
 	title = YE_NTF.23.T
 	desc = YE_NTF.23.D
@@ -596,14 +941,39 @@ province_event = { #23 生根发芽 # +宗教中心
 	trigger = {
 	}
 	
+	immediate = {
+		YE_NTF_save_origin_as_event_target = yes
+	}
 	option = {
 		name = YE_NTF.23.a
-		ai_chance = { factor = 1 }
+		ai_chance = { 
+			factor = 100
+			modifier = {
+				factor = 0.02
+				NOT = { has_global_flag = NTF_d3_gflag }
+			}
+		}
+		area = {
+			change_religion = event_target:NTF_home_prov
+			add_permanent_province_modifier = {
+				name = NTF_halessi_religious_community
+				duration = 10950
+			}
+		}
+		
+	}
+	option = {
+		name = YE_NTF.23.b
+		ai_chance = { factor = 20 }
+		owner = {
+			add_prestige = 15
+		}
+		
 	}
 
 }
 
-province_event = { #24 风俗转变 # +文化进度
+province_event = { #24 风俗转变 # 国家信仰转变
 	id = YE_NTF.24
 	title = YE_NTF.24.T
 	desc = YE_NTF.24.D
@@ -613,15 +983,45 @@ province_event = { #24 风俗转变 # +文化进度
 
 	trigger = {
 	}
-	
+	immediate = { 
+		YE_NTF_save_origin_as_event_target = yes 
+	}
 	option = {
 		name = YE_NTF.24.a
-		ai_chance = { factor = 1 }
+		ai_chance = { 
+			factor = 100
+			modifier = {
+				factor = 0.02
+				OR = {
+					NOT = { has_global_flag = NTF_d3_gflag }
+					NOT = {
+						owner  = {
+							has_opinion = {
+								who = event_target:NTF_home_owner
+								value = 15
+							}
+						}
+					}
+				}
+			}
+		}
+		owner = {
+			change_religion = event_target:NTF_home_prov
+		}
+		
+	}
+	option = {
+		name = YE_NTF.24.b
+		ai_chance = { factor = 20 }
+		owner = {
+			add_prestige = 25
+		}
+		
 	}
 
 }
 
-province_event = { #25 崭新面目 # 转变文化
+province_event = { #25 崭新面目 # 转变文化 
 	id = YE_NTF.25
 	title = YE_NTF.25.T
 	desc = YE_NTF.25.D
@@ -629,14 +1029,21 @@ province_event = { #25 崭新面目 # 转变文化
 
 	is_triggered_only = yes
 
-	trigger = {
+	trigger = { # 写在脚本里
 	}
 	
 	option = {
 		name = YE_NTF.25.a
 		ai_chance = { factor = 1 }
+		YE_yanification_change_culture = yes
 	}
-
+	option = {
+		name = YE_NTF.22.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = 5
+		}
+	}
 }
 
 province_event = { #26 海商会馆 
@@ -649,18 +1056,34 @@ province_event = { #26 海商会馆
 
 	trigger = {
 	}
-	
+	immediate = {
+		YE_NTF_save_origin_as_event_target = yes
+	}
 	option = {
 		name = YE_NTF.26.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_spy_network_from = {
+				who = event_target:NTF_home_owner
+				value = 25
+			}
+		}
+		add_treasury = -10
+	}
+	option = {
+		name = YE_NTF.26.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = 5
+		}
 	}
 
 }
 
-province_event = { #27 搜查要犯 #前往政治难民 
+province_event = { #27 搜查要犯 #可能导致政治难民 
 	id = YE_NTF.27
 	title = YE_NTF.27.T
-	desc = YE_NTF.27.D
+	desc = YE_NTF.27.D.
 	picture = BAD_WITH_MONARCH_eventPicture
 
 	is_triggered_only = yes
@@ -671,11 +1094,18 @@ province_event = { #27 搜查要犯 #前往政治难民
 	option = {
 		name = YE_NTF.27.a
 		ai_chance = { factor = 1 }
+		add_permanent_claim = event_target:NTF_home_owner
 	}
-
+	option = {
+		name = YE_NTF.27.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = 5
+		}
+	}
 }
 
-province_event = { #28 物种迁徙
+province_event = { #28 奇珍异宠
 	id = YE_NTF.28
 	title = YE_NTF.28.T
 	desc = YE_NTF.28.D
@@ -688,6 +1118,14 @@ province_event = { #28 物种迁徙
 	
 	option = {
 		name = YE_NTF.28.a
+		ai_chance = { factor = 1 }
+		add_treasury = -25
+		owner = {
+			add_prestige = 15
+		}
+	}
+	option = {
+		name = YE_NTF.28.b
 		ai_chance = { factor = 1 }
 	}
 
@@ -707,6 +1145,17 @@ province_event = { #29 护航请求
 	option = {
 		name = YE_NTF.29.a
 		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = 10
+		}
+		add_treasury = -25
+	}
+	option = {
+		name = YE_NTF.29.b
+		ai_chance = { factor = 1 }
+		owner = {
+			add_prestige = -5
+		}
 	}
 
 }
@@ -725,6 +1174,12 @@ province_event = { #30 烟州探险家
 	option = {
 		name = YE_NTF.30.a
 		ai_chance = { factor = 1 }
+		create_explorer = { tradition = 60 }
+	}
+	option = {
+		name = YE_NTF.30.b
+		ai_chance = { factor = 1 }
+		create_conquistador = { tradition = 60 }
 	}
 
 }
@@ -742,13 +1197,64 @@ province_event = { #40 结算
 	trigger = {
 	}
 	immediate = {
+		#YE_NTF_save_origin_as_event_target = yes
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = NTF_c1_gflag
+				}
+				set_variable = { which = NTF_invest_size value = 1  }
+			}
+			else_if = {
+				limit = {
+					has_global_flag = NTF_c2_gflag
+				}
+				set_variable = { which = NTF_invest_size value = 2  }
+			}
+			else_if = {
+				limit = {
+					has_global_flag = NTF_c3_gflag
+				}
+				set_variable = { which = NTF_invest_size value = 3  }
+			}
+			multiply_variable = {            
+				which = NTF_income_modi
+				which = NTF_invest_size
+			}
+		}
+
 	}
 	option = {
 		name = YE_NTF.40.a
 		ai_chance = { factor = 1 }
+		custom_tooltip = YE_NTF_40_a_1_tooltip
+		if = {
+			limit = {
+				has_global_flag = NTF_c1_gflag
+			}
+			owner = { add_years_of_income = 1 }
+		}
+		else_if = {
+			limit = {
+				has_global_flag = NTF_c2_gflag
+			}
+			owner = { add_years_of_income = 2 }
+		}
+		else_if = {
+			limit = {
+				has_global_flag = NTF_c3_gflag
+			}
+			owner = { add_years_of_income = 3 }
+		}
+		custom_tooltip = YE_NTF_40_a_2_tooltip
+		YE_variable_set_to_rvalue_N0050_P0350 = {
+			var = NTF_income_modi
+			command = add_years_of_income
+		}
 	}
 	after = {
 		YE_NTF_clr_gflag = yes
+		set_variable = { which = NTF_income_modi value = 0 }
 	}
 }
 
@@ -914,7 +1420,7 @@ province_event = { #49 异域魔器
 	}
 }
 
-province_event = { #50 探险家
+province_event = { #50 探险家/TEST
 	id = YE_NTF.160
 	title = YE_NTF.160.T
 	desc = YE_NTF.160.D
@@ -925,9 +1431,39 @@ province_event = { #50 探险家
 	trigger = {
 	}
 	immediate = {
+		YE_NTF_save_origin_as_event_target = yes
 	}
 	option = {
 		name = YE_NTF.160.a
 		ai_chance = { factor = 1 }
+		
+		event_target:NTF_home_prov = {
+	        7250 = {
+				change_religion = PREV
+			}
+			PREV = {
+				change_religion = PREV
+			}
+		}
+	}
+	option = {
+		name = YE_NTF.160.b
+		ai_chance = { factor = 1 }
+		change_religion = event_target:NTF_home_prov
+	}
+	option = {
+		name = YE_NTF.160.c
+		ai_chance = { factor = 1 }
+		if = {
+			limit = {
+				religion = event_target:NTF_home_prov
+			}
+			owner = {
+				add_treasury = 1000
+				change_religion = event_target:NTF_home_prov
+			}
+			
+			change_religion = event_target:NTF_home_prov
+		}
 	}
 }

@@ -418,4 +418,73 @@ NTF_origin = {
 	prestige_decay = -0.01
 	province_trade_power_modifier = 0.25
 	local_center_of_trade_upgrade_cost = -0.33
+	picture = "NTF_port"
 }
+NTF_port = {
+	trade_value_modifier = 1
+	province_trade_power_modifier = 0.50
+	local_center_of_trade_upgrade_cost = -0.20
+	local_production_efficiency = 0.25
+	picture = "NTF_port"
+}
+
+NTF_d1 = {
+	trade_efficiency = 0.10 
+	trade_steering = 0.10
+	picture = "NTF_port"
+}
+NTF_d2 = {
+	spy_offence = 0.1
+	trade_steering = 0.10
+	picture = "NTF_port"
+}
+NTF_d3 = {
+	global_missionary_strength = 0.01
+	trade_steering = 0.10
+	picture = "NTF_port"
+}
+NTF_d4 = {
+	culture_conversion_cost = -0.10
+	trade_steering = 0.10
+	picture = "NTF_port"
+}
+NTF_d5 = {
+	diplomatic_reputation = 1 
+	trade_steering = 0.10
+	picture = "NTF_port"
+}
+NTF_halessi_religious_community = {
+	local_missionary_strength = -1
+	local_religious_unity_contribution = -1
+	local_tolerance_of_heretics = 3
+	local_tolerance_of_heathens = 3
+}
+west_sea_manbo = {
+	global_ship_cost = -0.10
+	naval_forcelimit_modifier = 0.25
+	naval_maintenance_modifier = -0.15
+}
+
+hatred_and_desire = {
+	colonists = 1
+	global_colonial_growth = 50
+	colony_cost_modifier = -0.15
+	range = 0.25
+}
+
+heavy_burden_for_navy_supply = {
+	supply_limit_modifier = -0.20
+	local_development_cost = 0.25
+	province_trade_power_modifier = -0.15
+}
+
+navy_lack_supply = {
+	naval_morale = -0.05
+	blockade_efficiency = -0.10
+}
+
+ winner_of_nanyang = {
+	naval_morale = 0.10
+	navy_tradition = 1
+	naval_maintenance_modifier = -0.10
+ }

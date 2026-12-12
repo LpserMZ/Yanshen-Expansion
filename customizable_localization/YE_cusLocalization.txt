@@ -463,3 +463,109 @@ defined_text = {
 		}
 	} 
 }
+
+defined_text = {
+	name = Get_NTF_c
+	text = {
+		localisation_key = YE_NTF.3.c1
+		trigger = {
+			has_country_flag = NTF_c1_flag
+		}
+	} 
+	text = {
+		localisation_key = YE_NTF.3.c2
+		trigger = {
+			has_country_flag = NTF_c2_flag
+		}
+	} 
+	text = {
+		localisation_key = YE_NTF.3.c3
+		trigger = {
+			has_country_flag = NTF_c3_flag
+		}
+	} 
+}
+defined_text = {
+	name = Get_NTF_d
+	text = {
+		localisation_key = YE_NTF.3.d1
+		trigger = {
+			has_country_flag = NTF_d1_flag
+		}
+	} 
+	text = {
+		localisation_key = YE_NTF.3.d2
+		trigger = {
+			has_country_flag = NTF_d2_flag
+		}
+	} 
+	text = {
+		localisation_key = YE_NTF.3.d3
+		trigger = {
+			has_country_flag = NTF_d3_flag
+		}
+	} 
+	text = {
+		localisation_key = YE_NTF.3.d4
+		trigger = {
+			has_country_flag = NTF_d4_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.d5
+		trigger = {
+			has_country_flag = NTF_d5_flag
+		}
+	}
+}
+defined_text = {
+	name = Get_NTF_e
+	text = {
+		localisation_key = YE_NTF.3.e1
+		trigger = {
+			has_country_flag = NTF_e1_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.e2
+		trigger = {
+			has_country_flag = NTF_e2_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.e3
+		trigger = {
+			has_country_flag = NTF_e3_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.e4
+		trigger = {
+			has_country_flag = NTF_e4_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.e5
+		trigger = {
+			has_country_flag = NTF_e5_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.e6
+		trigger = {
+			has_country_flag = NTF_e6_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.e7
+		trigger = {
+			has_country_flag = NTF_e7_flag
+		}
+	}
+	text = {
+		localisation_key = YE_NTF.3.e8
+		trigger = {
+			has_country_flag = NTF_e8_flag
+		}
+	}
+}

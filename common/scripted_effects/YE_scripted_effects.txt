@@ -915,7 +915,27 @@ YE_NTF_save_next_prov_as_event_target = {
 			6153 = { set_global_flag = YE_NTF_end_gflag } # 返回起点
 		}
 	}
-
+	event_target:NTF_home_prov = {
+		owner = {
+			save_event_target_as = NTF_home_owner
+		}
+	}
+}
+YE_NTF_save_origin_as_event_target = {
+	if = { # 清旭
+		limit = {
+			has_global_flag = NTF_e1_gflag
+		}
+		4884 = { save_event_target_as = NTF_home_prov }	
+	}
+	else = { # 飞腾
+		4879 = { save_event_target_as = NTF_home_prov }
+	}
+	event_target:NTF_home_prov = {
+		owner = {
+			save_event_target_as = NTF_home_owner
+		}
+	}
 }
 
 YE_NTF_trigger_prov_events = {
@@ -927,9 +947,73 @@ YE_NTF_trigger_prov_events = {
 		1 = { province_event = { id = YE_NTF.19 days = 7 random = 30 } }
 		1 = { province_event = { id = YE_NTF.20 days = 7 random = 30 } }
 		1 = { province_event = { id = YE_NTF.21 days = 7 random = 30 } }
-		1 = { province_event = { id = YE_NTF.22 days = 7 random = 30 } }
-		1 = { province_event = { id = YE_NTF.23 days = 7 random = 30 } }
-		1 = { province_event = { id = YE_NTF.24 days = 7 random = 30 } }
+		1 = { 
+			trigger = {
+				event_target:NTF_home_prov = { religion_group = halessi }
+				NOT = { religion = event_target:NTF_home_prov }
+			}
+			modifier = {
+				factor = 4
+				has_global_flag = NTF_d3_gflag
+			}
+			modifier = {
+				factor = 2
+				owner = {
+					who = event_target:NTF_home_owner
+					value = 75
+				}
+			}
+			province_event = { id = YE_NTF.22 days = 7 random = 30 } 
+		}
+		1 = { 
+			trigger = {
+				religion_group = halessi
+				religion = event_target:NTF_home_prov
+				area = {
+					NOT = { religion = ROOT }
+				}
+				NOT = {
+					continent = asia
+				}
+			}
+			modifier = {
+				factor = 4
+				has_global_flag = NTF_d3_gflag
+			}
+			modifier = {
+				factor = 2
+				owner = {
+					who = event_target:NTF_home_owner
+					value = 75
+				}
+			}
+			province_event = { id = YE_NTF.23 days = 7 random = 30 } 
+		}
+		1 = { 
+			trigger = {
+				religion_group = halessi
+				religion = event_target:NTF_home_prov
+				area = {
+					type = all
+					religion = ROOT
+				}
+				NOT = {
+					continent = asia
+				}
+			}
+			modifier = {
+				factor = 4
+				has_global_flag = NTF_d3_gflag
+			}
+			modifier = {
+				factor = 2
+				owner = {
+					who = event_target:NTF_home_owner
+					value = 75
+				}
+			}
+			province_event = { id = YE_NTF.24 days = 7 random = 30 } 
+		}
 		1 = { province_event = { id = YE_NTF.25 days = 7 random = 30 } }
 		1 = { province_event = { id = YE_NTF.26 days = 7 random = 30 } }
 		1 = { province_event = { id = YE_NTF.27 days = 7 random = 30 } }
@@ -969,19 +1053,19 @@ YE_NTF_trigger_prov_events = {
 
 }
 YE_NTF_trigger_home_country_events = {
-	random_list = {
-		20 = {}
-		1 = { province_event = { id = YE_NTF.41 days = 1 } }
-		1 = { province_event = { id = YE_NTF.42 days = 1 } }
-		1 = { province_event = { id = YE_NTF.43 days = 1 } }
-		1 = { province_event = { id = YE_NTF.44 days = 1 } }
-		1 = { province_event = { id = YE_NTF.45 days = 1 } }
-		1 = { province_event = { id = YE_NTF.46 days = 1 } }
-		1 = { province_event = { id = YE_NTF.47 days = 1 } }
-		1 = { province_event = { id = YE_NTF.48 days = 1 } }
-		1 = { province_event = { id = YE_NTF.49 days = 1 } }
-		1 = { province_event = { id = YE_NTF.50 days = 1 } }
-	}
+	# random_list = {
+	# 	20 = {}
+	# 	1 = { province_event = { id = YE_NTF.41 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.42 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.43 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.44 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.45 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.46 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.47 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.48 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.49 days = 1 } }
+	# 	1 = { province_event = { id = YE_NTF.50 days = 1 } }
+	# }
 	# if = {
 	# 	limit = {
 	# 		has_global_flag = NTF_e1_gflag
@@ -1101,9 +1185,435 @@ YE_NTF_clr_gflag = {
 # 	YE_digong_on_change_loc = yes
 # }
 
-
-
-
+YE_variable_set_to_rvalue_N0050_P0350 = {
+	if = {
+		limit = { check_variable = { which = $var$ value = 3.01 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 3.50 } } owner = { $command$ = 3.50 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.49 } } owner = { $command$ = 3.49 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.48 } } owner = { $command$ = 3.48 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.47 } } owner = { $command$ = 3.47 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.46 } } owner = { $command$ = 3.46 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.45 } } owner = { $command$ = 3.45 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.44 } } owner = { $command$ = 3.44 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.43 } } owner = { $command$ = 3.43 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.42 } } owner = { $command$ = 3.42 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.41 } } owner = { $command$ = 3.41 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.40 } } owner = { $command$ = 3.40 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.39 } } owner = { $command$ = 3.39 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.38 } } owner = { $command$ = 3.38 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.37 } } owner = { $command$ = 3.37 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.36 } } owner = { $command$ = 3.36 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.35 } } owner = { $command$ = 3.35 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.34 } } owner = { $command$ = 3.34 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.33 } } owner = { $command$ = 3.33 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.32 } } owner = { $command$ = 3.32 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.31 } } owner = { $command$ = 3.31 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.30 } } owner = { $command$ = 3.30 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.29 } } owner = { $command$ = 3.29 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.28 } } owner = { $command$ = 3.28 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.27 } } owner = { $command$ = 3.27 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.26 } } owner = { $command$ = 3.26 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.25 } } owner = { $command$ = 3.25 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.24 } } owner = { $command$ = 3.24 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.23 } } owner = { $command$ = 3.23 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.22 } } owner = { $command$ = 3.22 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.21 } } owner = { $command$ = 3.21 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.20 } } owner = { $command$ = 3.20 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.19 } } owner = { $command$ = 3.19 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.18 } } owner = { $command$ = 3.18 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.17 } } owner = { $command$ = 3.17 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.16 } } owner = { $command$ = 3.16 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.15 } } owner = { $command$ = 3.15 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.14 } } owner = { $command$ = 3.14 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.13 } } owner = { $command$ = 3.13 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.12 } } owner = { $command$ = 3.12 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.11 } } owner = { $command$ = 3.11 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.10 } } owner = { $command$ = 3.10 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.09 } } owner = { $command$ = 3.09 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.08 } } owner = { $command$ = 3.08 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.07 } } owner = { $command$ = 3.07 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.06 } } owner = { $command$ = 3.06 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.05 } } owner = { $command$ = 3.05 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.04 } } owner = { $command$ = 3.04 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.03 } } owner = { $command$ = 3.03 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.02 } } owner = { $command$ = 3.02 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 3.01 } } owner = { $command$ = 3.01 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = $var$ value = 2.51 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 3.00 } } owner = { $command$ = 3.00 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.99 } } owner = { $command$ = 2.99 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.98 } } owner = { $command$ = 2.98 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.97 } } owner = { $command$ = 2.97 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.96 } } owner = { $command$ = 2.96 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.95 } } owner = { $command$ = 2.95 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.94 } } owner = { $command$ = 2.94 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.93 } } owner = { $command$ = 2.93 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.92 } } owner = { $command$ = 2.92 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.91 } } owner = { $command$ = 2.91 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.90 } } owner = { $command$ = 2.90 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.89 } } owner = { $command$ = 2.89 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.88 } } owner = { $command$ = 2.88 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.87 } } owner = { $command$ = 2.87 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.86 } } owner = { $command$ = 2.86 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.85 } } owner = { $command$ = 2.85 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.84 } } owner = { $command$ = 2.84 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.83 } } owner = { $command$ = 2.83 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.82 } } owner = { $command$ = 2.82 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.81 } } owner = { $command$ = 2.81 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.80 } } owner = { $command$ = 2.80 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.79 } } owner = { $command$ = 2.79 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.78 } } owner = { $command$ = 2.78 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.77 } } owner = { $command$ = 2.77 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.76 } } owner = { $command$ = 2.76 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.75 } } owner = { $command$ = 2.75 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.74 } } owner = { $command$ = 2.74 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.73 } } owner = { $command$ = 2.73 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.72 } } owner = { $command$ = 2.72 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.71 } } owner = { $command$ = 2.71 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.70 } } owner = { $command$ = 2.70 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.69 } } owner = { $command$ = 2.69 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.68 } } owner = { $command$ = 2.68 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.67 } } owner = { $command$ = 2.67 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.66 } } owner = { $command$ = 2.66 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.65 } } owner = { $command$ = 2.65 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.64 } } owner = { $command$ = 2.64 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.63 } } owner = { $command$ = 2.63 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.62 } } owner = { $command$ = 2.62 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.61 } } owner = { $command$ = 2.61 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.60 } } owner = { $command$ = 2.60 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.59 } } owner = { $command$ = 2.59 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.58 } } owner = { $command$ = 2.58 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.57 } } owner = { $command$ = 2.57 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.56 } } owner = { $command$ = 2.56 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.55 } } owner = { $command$ = 2.55 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.54 } } owner = { $command$ = 2.54 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.53 } } owner = { $command$ = 2.53 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.52 } } owner = { $command$ = 2.52 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.51 } } owner = { $command$ = 2.51 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = $var$ value = 2.01 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 2.50 } } owner = { $command$ = 2.50 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.49 } } owner = { $command$ = 2.49 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.48 } } owner = { $command$ = 2.48 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.47 } } owner = { $command$ = 2.47 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.46 } } owner = { $command$ = 2.46 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.45 } } owner = { $command$ = 2.45 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.44 } } owner = { $command$ = 2.44 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.43 } } owner = { $command$ = 2.43 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.42 } } owner = { $command$ = 2.42 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.41 } } owner = { $command$ = 2.41 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.40 } } owner = { $command$ = 2.40 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.39 } } owner = { $command$ = 2.39 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.38 } } owner = { $command$ = 2.38 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.37 } } owner = { $command$ = 2.37 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.36 } } owner = { $command$ = 2.36 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.35 } } owner = { $command$ = 2.35 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.34 } } owner = { $command$ = 2.34 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.33 } } owner = { $command$ = 2.33 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.32 } } owner = { $command$ = 2.32 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.31 } } owner = { $command$ = 2.31 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.30 } } owner = { $command$ = 2.30 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.29 } } owner = { $command$ = 2.29 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.28 } } owner = { $command$ = 2.28 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.27 } } owner = { $command$ = 2.27 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.26 } } owner = { $command$ = 2.26 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.25 } } owner = { $command$ = 2.25 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.24 } } owner = { $command$ = 2.24 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.23 } } owner = { $command$ = 2.23 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.22 } } owner = { $command$ = 2.22 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.21 } } owner = { $command$ = 2.21 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.20 } } owner = { $command$ = 2.20 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.19 } } owner = { $command$ = 2.19 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.18 } } owner = { $command$ = 2.18 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.17 } } owner = { $command$ = 2.17 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.16 } } owner = { $command$ = 2.16 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.15 } } owner = { $command$ = 2.15 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.14 } } owner = { $command$ = 2.14 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.13 } } owner = { $command$ = 2.13 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.12 } } owner = { $command$ = 2.12 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.11 } } owner = { $command$ = 2.11 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.10 } } owner = { $command$ = 2.10 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.09 } } owner = { $command$ = 2.09 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.08 } } owner = { $command$ = 2.08 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.07 } } owner = { $command$ = 2.07 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.06 } } owner = { $command$ = 2.06 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.05 } } owner = { $command$ = 2.05 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.04 } } owner = { $command$ = 2.04 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.03 } } owner = { $command$ = 2.03 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.02 } } owner = { $command$ = 2.02 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 2.01 } } owner = { $command$ = 2.01 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = $var$ value = 1.51 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 2.00 } } owner = { $command$ = 2.00 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.99 } } owner = { $command$ = 1.99 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.98 } } owner = { $command$ = 1.98 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.97 } } owner = { $command$ = 1.97 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.96 } } owner = { $command$ = 1.96 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.95 } } owner = { $command$ = 1.95 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.94 } } owner = { $command$ = 1.94 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.93 } } owner = { $command$ = 1.93 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.92 } } owner = { $command$ = 1.92 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.91 } } owner = { $command$ = 1.91 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.90 } } owner = { $command$ = 1.90 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.89 } } owner = { $command$ = 1.89 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.88 } } owner = { $command$ = 1.88 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.87 } } owner = { $command$ = 1.87 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.86 } } owner = { $command$ = 1.86 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.85 } } owner = { $command$ = 1.85 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.84 } } owner = { $command$ = 1.84 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.83 } } owner = { $command$ = 1.83 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.82 } } owner = { $command$ = 1.82 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.81 } } owner = { $command$ = 1.81 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.80 } } owner = { $command$ = 1.80 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.79 } } owner = { $command$ = 1.79 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.78 } } owner = { $command$ = 1.78 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.77 } } owner = { $command$ = 1.77 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.76 } } owner = { $command$ = 1.76 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.75 } } owner = { $command$ = 1.75 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.74 } } owner = { $command$ = 1.74 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.73 } } owner = { $command$ = 1.73 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.72 } } owner = { $command$ = 1.72 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.71 } } owner = { $command$ = 1.71 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.70 } } owner = { $command$ = 1.70 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.69 } } owner = { $command$ = 1.69 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.68 } } owner = { $command$ = 1.68 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.67 } } owner = { $command$ = 1.67 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.66 } } owner = { $command$ = 1.66 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.65 } } owner = { $command$ = 1.65 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.64 } } owner = { $command$ = 1.64 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.63 } } owner = { $command$ = 1.63 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.62 } } owner = { $command$ = 1.62 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.61 } } owner = { $command$ = 1.61 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.60 } } owner = { $command$ = 1.60 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.59 } } owner = { $command$ = 1.59 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.58 } } owner = { $command$ = 1.58 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.57 } } owner = { $command$ = 1.57 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.56 } } owner = { $command$ = 1.56 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.55 } } owner = { $command$ = 1.55 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.54 } } owner = { $command$ = 1.54 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.53 } } owner = { $command$ = 1.53 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.52 } } owner = { $command$ = 1.52 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.51 } } owner = { $command$ = 1.51 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = $var$ value = 1.01 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 1.50 } } owner = { $command$ = 1.50 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.49 } } owner = { $command$ = 1.49 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.48 } } owner = { $command$ = 1.48 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.47 } } owner = { $command$ = 1.47 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.46 } } owner = { $command$ = 1.46 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.45 } } owner = { $command$ = 1.45 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.44 } } owner = { $command$ = 1.44 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.43 } } owner = { $command$ = 1.43 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.42 } } owner = { $command$ = 1.42 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.41 } } owner = { $command$ = 1.41 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.40 } } owner = { $command$ = 1.40 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.39 } } owner = { $command$ = 1.39 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.38 } } owner = { $command$ = 1.38 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.37 } } owner = { $command$ = 1.37 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.36 } } owner = { $command$ = 1.36 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.35 } } owner = { $command$ = 1.35 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.34 } } owner = { $command$ = 1.34 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.33 } } owner = { $command$ = 1.33 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.32 } } owner = { $command$ = 1.32 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.31 } } owner = { $command$ = 1.31 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.30 } } owner = { $command$ = 1.30 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.29 } } owner = { $command$ = 1.29 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.28 } } owner = { $command$ = 1.28 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.27 } } owner = { $command$ = 1.27 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.26 } } owner = { $command$ = 1.26 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.25 } } owner = { $command$ = 1.25 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.24 } } owner = { $command$ = 1.24 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.23 } } owner = { $command$ = 1.23 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.22 } } owner = { $command$ = 1.22 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.21 } } owner = { $command$ = 1.21 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.20 } } owner = { $command$ = 1.20 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.19 } } owner = { $command$ = 1.19 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.18 } } owner = { $command$ = 1.18 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.17 } } owner = { $command$ = 1.17 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.16 } } owner = { $command$ = 1.16 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.15 } } owner = { $command$ = 1.15 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.14 } } owner = { $command$ = 1.14 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.13 } } owner = { $command$ = 1.13 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.12 } } owner = { $command$ = 1.12 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.11 } } owner = { $command$ = 1.11 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.10 } } owner = { $command$ = 1.10 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.09 } } owner = { $command$ = 1.09 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.08 } } owner = { $command$ = 1.08 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.07 } } owner = { $command$ = 1.07 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.06 } } owner = { $command$ = 1.06 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.05 } } owner = { $command$ = 1.05 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.04 } } owner = { $command$ = 1.04 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.03 } } owner = { $command$ = 1.03 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.02 } } owner = { $command$ = 1.02 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 1.01 } } owner = { $command$ = 1.01 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = $var$ value = 0.51 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 1.00 } } owner = { $command$ = 1.00 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.99 } } owner = { $command$ = 0.99 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.98 } } owner = { $command$ = 0.98 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.97 } } owner = { $command$ = 0.97 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.96 } } owner = { $command$ = 0.96 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.95 } } owner = { $command$ = 0.95 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.94 } } owner = { $command$ = 0.94 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.93 } } owner = { $command$ = 0.93 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.92 } } owner = { $command$ = 0.92 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.91 } } owner = { $command$ = 0.91 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.90 } } owner = { $command$ = 0.90 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.89 } } owner = { $command$ = 0.89 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.88 } } owner = { $command$ = 0.88 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.87 } } owner = { $command$ = 0.87 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.86 } } owner = { $command$ = 0.86 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.85 } } owner = { $command$ = 0.85 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.84 } } owner = { $command$ = 0.84 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.83 } } owner = { $command$ = 0.83 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.82 } } owner = { $command$ = 0.82 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.81 } } owner = { $command$ = 0.81 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.80 } } owner = { $command$ = 0.80 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.79 } } owner = { $command$ = 0.79 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.78 } } owner = { $command$ = 0.78 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.77 } } owner = { $command$ = 0.77 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.76 } } owner = { $command$ = 0.76 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.75 } } owner = { $command$ = 0.75 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.74 } } owner = { $command$ = 0.74 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.73 } } owner = { $command$ = 0.73 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.72 } } owner = { $command$ = 0.72 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.71 } } owner = { $command$ = 0.71 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.70 } } owner = { $command$ = 0.70 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.69 } } owner = { $command$ = 0.69 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.68 } } owner = { $command$ = 0.68 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.67 } } owner = { $command$ = 0.67 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.66 } } owner = { $command$ = 0.66 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.65 } } owner = { $command$ = 0.65 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.64 } } owner = { $command$ = 0.64 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.63 } } owner = { $command$ = 0.63 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.62 } } owner = { $command$ = 0.62 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.61 } } owner = { $command$ = 0.61 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.60 } } owner = { $command$ = 0.60 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.59 } } owner = { $command$ = 0.59 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.58 } } owner = { $command$ = 0.58 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.57 } } owner = { $command$ = 0.57 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.56 } } owner = { $command$ = 0.56 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.55 } } owner = { $command$ = 0.55 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.54 } } owner = { $command$ = 0.54 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.53 } } owner = { $command$ = 0.53 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.52 } } owner = { $command$ = 0.52 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.51 } } owner = { $command$ = 0.51 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = $var$ value = 0.01 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 0.50 } } owner = { $command$ = 0.50 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.49 } } owner = { $command$ = 0.49 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.48 } } owner = { $command$ = 0.48 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.47 } } owner = { $command$ = 0.47 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.46 } } owner = { $command$ = 0.46 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.45 } } owner = { $command$ = 0.45 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.44 } } owner = { $command$ = 0.44 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.43 } } owner = { $command$ = 0.43 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.42 } } owner = { $command$ = 0.42 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.41 } } owner = { $command$ = 0.41 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.40 } } owner = { $command$ = 0.40 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.39 } } owner = { $command$ = 0.39 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.38 } } owner = { $command$ = 0.38 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.37 } } owner = { $command$ = 0.37 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.36 } } owner = { $command$ = 0.36 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.35 } } owner = { $command$ = 0.35 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.34 } } owner = { $command$ = 0.34 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.33 } } owner = { $command$ = 0.33 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.32 } } owner = { $command$ = 0.32 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.31 } } owner = { $command$ = 0.31 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.30 } } owner = { $command$ = 0.30 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.29 } } owner = { $command$ = 0.29 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.28 } } owner = { $command$ = 0.28 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.27 } } owner = { $command$ = 0.27 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.26 } } owner = { $command$ = 0.26 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.25 } } owner = { $command$ = 0.25 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.24 } } owner = { $command$ = 0.24 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.23 } } owner = { $command$ = 0.23 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.22 } } owner = { $command$ = 0.22 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.21 } } owner = { $command$ = 0.21 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.20 } } owner = { $command$ = 0.20 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.19 } } owner = { $command$ = 0.19 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.18 } } owner = { $command$ = 0.18 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.17 } } owner = { $command$ = 0.17 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.16 } } owner = { $command$ = 0.16 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.15 } } owner = { $command$ = 0.15 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.14 } } owner = { $command$ = 0.14 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.13 } } owner = { $command$ = 0.13 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.12 } } owner = { $command$ = 0.12 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.11 } } owner = { $command$ = 0.11 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.10 } } owner = { $command$ = 0.10 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.09 } } owner = { $command$ = 0.09 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.08 } } owner = { $command$ = 0.08 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.07 } } owner = { $command$ = 0.07 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.06 } } owner = { $command$ = 0.06 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.05 } } owner = { $command$ = 0.05 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.04 } } owner = { $command$ = 0.04 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.03 } } owner = { $command$ = 0.03 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.02 } } owner = { $command$ = 0.02 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = 0.01 } } owner = { $command$ = 0.01 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = $var$ value = -0.49 } }
+		if = { limit = { is_variable_equal = { which = $var$ value = 0.00 } } owner = { $command$ = 0.00 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.01 } } owner = { $command$ = -0.01 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.02 } } owner = { $command$ = -0.02 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.03 } } owner = { $command$ = -0.03 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.04 } } owner = { $command$ = -0.04 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.05 } } owner = { $command$ = -0.05 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.06 } } owner = { $command$ = -0.06 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.07 } } owner = { $command$ = -0.07 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.08 } } owner = { $command$ = -0.08 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.09 } } owner = { $command$ = -0.09 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.10 } } owner = { $command$ = -0.10 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.11 } } owner = { $command$ = -0.11 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.12 } } owner = { $command$ = -0.12 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.13 } } owner = { $command$ = -0.13 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.14 } } owner = { $command$ = -0.14 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.15 } } owner = { $command$ = -0.15 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.16 } } owner = { $command$ = -0.16 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.17 } } owner = { $command$ = -0.17 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.18 } } owner = { $command$ = -0.18 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.19 } } owner = { $command$ = -0.19 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.20 } } owner = { $command$ = -0.20 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.21 } } owner = { $command$ = -0.21 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.22 } } owner = { $command$ = -0.22 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.23 } } owner = { $command$ = -0.23 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.24 } } owner = { $command$ = -0.24 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.25 } } owner = { $command$ = -0.25 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.26 } } owner = { $command$ = -0.26 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.27 } } owner = { $command$ = -0.27 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.28 } } owner = { $command$ = -0.28 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.29 } } owner = { $command$ = -0.29 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.30 } } owner = { $command$ = -0.30 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.31 } } owner = { $command$ = -0.31 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.32 } } owner = { $command$ = -0.32 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.33 } } owner = { $command$ = -0.33 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.34 } } owner = { $command$ = -0.34 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.35 } } owner = { $command$ = -0.35 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.36 } } owner = { $command$ = -0.36 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.37 } } owner = { $command$ = -0.37 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.38 } } owner = { $command$ = -0.38 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.39 } } owner = { $command$ = -0.39 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.40 } } owner = { $command$ = -0.40 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.41 } } owner = { $command$ = -0.41 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.42 } } owner = { $command$ = -0.42 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.43 } } owner = { $command$ = -0.43 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.44 } } owner = { $command$ = -0.44 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.45 } } owner = { $command$ = -0.45 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.46 } } owner = { $command$ = -0.46 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.47 } } owner = { $command$ = -0.47 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.48 } } owner = { $command$ = -0.48 } }
+		else_if = { limit = { is_variable_equal = { which = $var$ value = -0.49 } } owner = { $command$ = -0.49 } }
+	}
+	else = {
+		if = { limit = { is_variable_equal = { which = $var$ value = -0.50 } } owner = { $command$ = -0.50 } }
+	}
+}
 
 
 

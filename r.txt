@@ -480,6 +480,10 @@ if = { # 割让
 		# change_religion = regent_court
 		# change_culture = moon_elf
 	}
+	NTF_route_luoxian = {
+		add_core = ROOT
+		cede_province = ROOT		
+	}
 	# A32 = {
 	# 	change_religion = regent_court
 	# 	change_culture = moon_elf
@@ -550,20 +554,13 @@ if = { # 颜色
 # 	}	
 # }
 
-# YC6 = { change_country_color = { color = { 219 206 51 } } }
-# YA3 = { change_country_color = { color = { 41 214 197 } } }
-# YC3 = { change_country_color = { color = { 78 117 126 } } }
-# YC4 = { change_country_color = { color = { 241 53 43 } } }
-# YC5 = { change_country_color = { color = { 213 95 24 } } }
-# YA8 = { change_country_color = { color = { 243 239 236 } } }
-# YC7 = { change_country_color = { color = { 31 67 220 } } }
-# YC9 = { change_country_color = { color = { 112 32 114 } } }
-# YD4 = { change_country_color = { color = { 160 19 0 } } }
-# YD2 = { change_country_color = { color = { 43 23 33 } } }
-# YB1 = { change_country_color = { color = { 236 132 155 } } }
-# YD1 = { change_country_color = { color = { 125 106 153 } } }
-# YD3 = { change_country_color = { color = { 75 182 222 } } }
-# YC8 = { change_country_color = { color = { 248 206 27 } } }
-# YA7 = { change_country_color = { color = { 37 24 17 } } }
-#   = { change_country_color = { color = { } } }
+
+# if = {
+# 	limit = {
+# 		4879 = {
+# 			religion = accretive_path
+# 		}
+# 	}
+# 	religion
+# }
 #    = { change_country_color = { color = { } } }

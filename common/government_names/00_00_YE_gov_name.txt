@@ -126,3 +126,51 @@ xiajie_fanguo_name = { # 藩王
 		is_subject_of_type = autonomous_vassal
 	}
 }
+
+wuxun_liuhou = { #留后
+	rank = {
+		1 = DUCHY
+		2 = KINGDOM
+		3 = EMPIRE
+	}
+	
+	ruler_male = {
+		1 = LIUHOU
+		2 = LIUHOU
+		3 = LIUHOU
+	}
+	
+	ruler_female = {
+		1 = LIUHOU
+		2 = LIUHOU
+		3 = LIUHOU
+	}
+	
+	consort_male = {
+		1 = LANGJUN
+		2 = LANGJUN
+		3 = LANGJUN
+	}
+
+	consort_female = {
+		1 = FUREN
+		2 = FUREN
+		3 = FUREN
+	}
+	
+	heir_male = {
+		1 = YANEI
+		2 = YANEI
+		3 = YANEI
+	}
+
+	heir_female = {
+		1 = YANEI
+		2 = YANEI
+		3 = YANEI
+	}
+
+	trigger = {
+		is_subject_of_type = YE_wuxun_governor_vassal
+	}
+}

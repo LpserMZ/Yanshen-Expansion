@@ -17,27 +17,6 @@ on_startup = {
 			}
 		}
 
-		if = {
-			limit = {
-				ai = no
-				has_estate = estate_eunuchs_anb
-				NOT = {
-					has_country_flag = anti_eunuch_country
-				}
-			}
-			set_country_flag = anti_eunuch_country
-		}
-		YC1 = { remove_country = yes }
-		every_country = {
-			limit= {
-				capital_scope = {
-					region = nomsyulhan_region
-				}
-			}
-			disband_all_units = yes
-			remove_country = THIS
-		}
-
 		Y18 = { country_event = { id = YE_GRY.57 days = 10 } }
 
 		Y05 = {
@@ -47,31 +26,47 @@ on_startup = {
 			}
 			set_country_flag = tongleipai_faction_flag
 		}
-		YE_add_special_prov_modifier = yes
 		
-		# 加强武浔临时措施
+		Y64 = { country_event = { id = YE_GRY.63 } }
+		Y20 = { country_event = { id = YE_GRY.64 } }
+
+		YE_add_special_prov_modifier = yes
+
+		###############
+		### 临时措施 ###
+		###############
+		# 移除祆终
+		YC1 = { remove_country = yes }
+		# 移除嫩许兰
+		every_country = {
+			limit= {
+				capital_scope = {
+					region = nomsyulhan_region
+				}
+			}
+			disband_all_units = yes
+			remove_country = THIS
+		}
+		# 加强武浔 削弱罗祆
 		rahen_superregion = { 
-			add_base_tax = -2
-			add_base_production = -2
-			add_base_manpower = -2
+			add_base_tax = -1
+			add_base_production = -1
+			add_base_manpower = -1
 		}
 		every_country = {
 			limit = {
-				capital_scope = { 
-					region = wuxun_region 
-				}
 				OR = {
-					culture_group = yan
-					culture_group = shen
-					tag = YB8
+					tag = YC8
+					is_subject_of = YC8
 				}
-				
 			}
 			add_country_modifier = {
 				name = Wuxun_startup_strengthen
 				duration = -1
 			}
 		}
+		###############
+
 		set_global_flag = YE_GRY_startup_gflag
 	}
 }
@@ -151,6 +146,19 @@ on_war_ended = { #ROOT - Winer FROM - Loser
 
 		}
 		
+	}
+	if = {
+		limit = {
+			OR = {
+				ROOT = { has_country_flag = YE_Y20_in_pirate_war_flag NOT = { is_in_war = { casus_belli = cb_privateers } } }
+				FROM = { has_country_flag = YE_Y20_in_pirate_war_flag NOT = { is_in_war = { casus_belli = cb_privateers } } }
+			}
+			NOT = { ROOT = { has_country_modifier = winner_of_nanyang } }
+			NOT = { FROM = { has_country_modifier = winner_of_nanyang } }
+		}
+		Y20 = {
+			country_event = { id = YE_GRY.74 } 
+		}		
 	}
 }
 
@@ -343,6 +351,33 @@ on_siege_lost_province =  {
 		else_if = { limit = { fort_level = 3 } FROM = { add_government_power = { mechanic_type = YE_blue_dream_soilder_fervor power_type = soilder_fervor value = 1.50 } } }
 		else_if = { limit = { fort_level = 2 } FROM = { add_government_power = { mechanic_type = YE_blue_dream_soilder_fervor power_type = soilder_fervor value = 1.00 } } }
 		else_if = { limit = { fort_level = 1 } FROM = { add_government_power = { mechanic_type = YE_blue_dream_soilder_fervor power_type = soilder_fervor value = 0.50 } } }		
+	}
+	if = { #攻克飞腾
+		limit = {
+			province_id = 4879
+			owner = { has_country_flag = YE_Y20_in_pirate_war_flag }
+			FROM = {
+				is_in_war = { 
+					casus_belli = cb_privateers 
+					defender_leader = Y64
+				}
+			}
+		}
+		Y64 = {
+			country_event = { id = YE_GRY.73 }
+		}
+	}
+	if = { #攻克核苷生
+		limit = {
+			province_id = 4701
+			owner = {
+				is_in_war = { casus_belli = cb_privateers }
+				any_war_enemy_country = { has_country_flag = YE_Y20_in_pirate_war_flag }
+			}
+		}
+		Y20 = {
+			country_event = { id = YE_GRY.72 }
+		}
 	}
 }
 

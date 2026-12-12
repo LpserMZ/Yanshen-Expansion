@@ -3458,269 +3458,412 @@ province_event = { #62 香檀珠
 	}
 }
 
-# country_event = { #63
-# 	id = YE_GRY.63
-# 	title = YE_GRY.63.T
-# 	desc = YE_GRY.63.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+# 南洋大战
+country_event = { #63 平海事件-漫波
+	id = YE_GRY.63
+	title = YE_GRY.63.T
+	desc = YE_GRY.63.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.63.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.63.T:0 ""
-#  YE_GRY.63.D:0 ""
-#  YE_GRY.63.a:0 ""
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.63.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = west_sea_manbo
+			duration = 36500
+		}
+		arawkelin_area = {
+			add_permanent_claim = ROOT
+		}
+		mesatulek_area = {
+			add_permanent_claim = ROOT
+		}
+		4716 = {
+			add_permanent_claim = ROOT
+		}
+		country_event = {
+			id = YE_GRY.66
+			days = 1460
+		}
+	}
+}
+country_event = { #64 飞腾事件-十年深仇
+	id = YE_GRY.64
+	title = YE_GRY.64.T
+	desc = YE_GRY.64.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# country_event = { #64
-# 	id = YE_GRY.64
-# 	title = YE_GRY.64.T
-# 	desc = YE_GRY.64.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.64.a
+		ai_chance = { factor = 1 }
+		add_historical_rival = Y64
+		add_country_modifier = {
+			name = hatred_and_desire
+			duration = 18250
+		}
+		country_event = { id = YE_GRY.65 days = 1825 }
+	}
+}
+country_event = { #65 南洋远征
+	id = YE_GRY.65
+	title = YE_GRY.65.T
+	desc = YE_GRY.65.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.64.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.64.T:0 ""
-#  YE_GRY.64.D:0 ""
-#  YE_GRY.64.a:0 ""
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# country_event = { #65
-# 	id = YE_GRY.65
-# 	title = YE_GRY.65.T
-# 	desc = YE_GRY.65.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.65.a
+		ai_chance = { factor = 1 }
+		if = {
+			Y64 = {
+				exists = yes
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_privateers
+				who = Y64
+			}
+			custom_tooltip = YE_GRY_65_a_tooltip
+			hidden_effect = {
+				every_known_country = {
+					limit = {
+						any_owned_province = {
+							region = lupulan_rainforest_region
+							has_port = yes
+						}
+					}
+					country_event = {
+						id = YE_GRY.67
+						days = 7
+					}
+				}
+				4963 = { province_event = { id = YE_GRY.68 days = 150 } }
+				country_event = {
+					id = YE_GRY.70
+					days = 1825
+				}
+				set_country_flag = YE_Y20_in_pirate_war_flag
+			}
+		}
+		else = {
+			add_prestige = 25
+		}
+	}
+}
+country_event = { #66 鸦老克林战争
+	id = YE_GRY.66
+	title = YE_GRY.66.T
+	desc = YE_GRY.66.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.65.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.65.T:0 ""
-#  YE_GRY.65.D:0 ""
-#  YE_GRY.65.a:0 ""
- 
-# country_event = { #66
-# 	id = YE_GRY.66
-# 	title = YE_GRY.66.T
-# 	desc = YE_GRY.66.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.66.a
+		ai_chance = { factor = 1 }
+		declare_war_with_cb = {
+			casus_belli = cb_war_against_the_world
+			who = Y64
+		}		
+	}
+}
+country_event = { #67 友邦惊诧
+	id = YE_GRY.67
+	title = YE_GRY.67.T
+	desc = YE_GRY.67.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	is_triggered_only = yes
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.66.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.66.T:0 ""
-#  YE_GRY.66.D:0 ""
-#  YE_GRY.66.a:0 ""
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.67.a
+		ai_chance = { factor = 1 }
+		add_opinion = {
+			who = Y20
+			modifier = YE_fear_arises
+		}
+	}
+}
+country_event = { #68 飞腾舰队叩港
+	id = YE_GRY.68
+	title = YE_GRY.68.T
+	desc = YE_GRY.68.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# country_event = { #67 
-# 	id = YE_GRY.67
-# 	title = YE_GRY.67.T
-# 	desc = YE_GRY.67.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	trigger = {
+	}
+	immediate = {
+	}
+	option = { #拒绝
+		name = YE_GRY.68.a 
+		ai_chance = { factor = 1 }
+		Y20 = {
+			country_event = {
+				id = YE_GRY.69
+				days = 3
+			}
+		}
+		add_prestige = 10
+	}
+	option = { #接受
+		name = YE_GRY.68.b
+		ai_chance = { factor = 0 }
+		4963 = {
+			add_province_modifier = {
+				name = heavy_burden_for_navy_supply
+				duration = 3650
+			}
+		}
+		add_treasury = -200
+	}
+}
+country_event = { #69 鸦老克林的抗拒
+	id = YE_GRY.69
+	title = YE_GRY.69.T
+	desc = YE_GRY.69.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.67.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.67.T:0 ""
-#  YE_GRY.67.D:0 ""
-#  YE_GRY.67.a:0 ""
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# country_event = { #68 
-# 	id = YE_GRY.68
-# 	title = YE_GRY.68.T
-# 	desc = YE_GRY.68.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.69.a
+		ai_chance = { factor = 1 }
+		declare_war_with_cb = {
+			casus_belli = cb_imperial
+			who = Y65
+		}
+	}
+	option = {
+		name = YE_GRY.69.b
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = navy_lack_supply
+			duration = 7300
+		}
+	}
+}
+country_event = { #70 终止战争？
+	id = YE_GRY.70
+	title = YE_GRY.70.T
+	desc = YE_GRY.70.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.68.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.68.T:0 ""
-#  YE_GRY.68.D:0 ""
-#  YE_GRY.68.a:0 ""
+	trigger = {
+		OR = {
+			war_with = Y64
+			war_with = Y65
+		}
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.70.a
+		ai_chance = { factor = 1 }
+		trigger = {
+			war_with = Y64
+		}
+		white_peace = Y64
+	}
+	option = {
+		name = YE_GRY.70.b
+		ai_chance = { factor = 1 }
+		trigger = {
+			war_with = Y65
+		}
+		white_peace = Y65
+	}
+	option = {
+		name = YE_GRY.70.c
+		ai_chance = { factor = 1 }
+		trigger = {
+			war_with = Y64
+			war_with = Y65
+		}
+		white_peace = Y64
+		white_peace = Y65
+	}
+	option = {
+		name = YE_GRY.70.d
+		ai_chance = { factor = 1 }
+	}
+}
+country_event = { #71 南洋群岛
+	id = YE_GRY.71
+	title = YE_GRY.71.T
+	desc = YE_GRY.71.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# country_event = { #69
-# 	id = YE_GRY.69
-# 	title = YE_GRY.69.T
-# 	desc = YE_GRY.69.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	fire_only_once = yes
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	trigger = {
+		tag = Y64
+		dip_tech = 5
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.71.a
+		ai_chance = { factor = 1 }
+		define_explorer_wan_fuyao = yes
+		if = {
+			limit = {
+				6138 = {
+					is_city = no
+					is_colony = no
+				}
+			}
+			add_treasury = -100
+			6138 = {
+				change_culture = ROOT
+				change_religion = ROOT
+				add_core = ROOT
+				cede_province = ROOT
+			}
+		}
+	}
+	option = {
+		name = YE_GRY.71.b
+		ai_chance = { factor = 0 }
+		define_admiral_wan_fuyao = yes
+	}
+}
+country_event = { #72 结局：海盗的覆灭
+	id = YE_GRY.72
+	title = YE_GRY.72.T
+	desc = YE_GRY.72.D
+	picture = BAD_WITH_MONARCH_eventPicture
+ 	major = yes
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.69.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.69.T:0 ""
-#  YE_GRY.69.D:0 ""
-#  YE_GRY.69.a:0 ""
+	fire_only_once = yes
+	is_triggered_only = yes
+ 	
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.72.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = winner_of_nanyang
+			duration = 18250
+		}
+		clr_country_flag = YE_Y20_in_pirate_war_flag
+		Y64 = {
+			add_prestige = -100
+			add_stability = -1
+			change_government = monarchy
+			every_owned_province = {
+				limit = {
+					is_island = yes
+					NOT = {
+						province_id = 4700
+					}
+				}
+				cede_province = ---
+			}
+		}
+		
+	}
+}
+country_event = { #73 「飞腾折翼于斯」
+	id = YE_GRY.73
+	title = YE_GRY.73.T
+	desc = YE_GRY.73.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# country_event = { #70
-# 	id = YE_GRY.70
-# 	title = YE_GRY.70.T
-# 	desc = YE_GRY.70.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	major = yes
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.70.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.70.T:0 ""
-#  YE_GRY.70.D:0 ""
-#  YE_GRY.70.a:0 ""
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.73.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = {
+			name = winner_of_nanyang
+			duration = 18250
+		}
+		Y20 = {
+			add_prestige = -100
+			add_stability = -1
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture = naamjyut
+						is_island = yes
+					}
+				}
+				cede_province = Y64
+			}
+			clr_country_flag = YE_Y20_in_pirate_war_flag
+		}
 
-# country_event = { #71
-# 	id = YE_GRY.71
-# 	title = YE_GRY.71.T
-# 	desc = YE_GRY.71.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
+	}
+}
+country_event = { #74 结局：草草收场
+	id = YE_GRY.74
+	title = YE_GRY.74.T
+	desc = YE_GRY.74.D
+	picture = BAD_WITH_MONARCH_eventPicture
 
-# 	fire_only_once = yes
-# 	is_triggered_only = no
+	fire_only_once = yes
+	is_triggered_only = yes
 
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.71.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.71.T:0 ""
-#  YE_GRY.71.D:0 ""
-#  YE_GRY.71.a:0 ""
-
-# country_event = { #72
-# 	id = YE_GRY.72
-# 	title = YE_GRY.72.T
-# 	desc = YE_GRY.72.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
-
-# 	fire_only_once = yes
-# 	is_triggered_only = no
-
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.72.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.72.T:0 ""
-#  YE_GRY.72.D:0 ""
-#  YE_GRY.72.a:0 ""
-
-# country_event = { #73
-# 	id = YE_GRY.73
-# 	title = YE_GRY.73.T
-# 	desc = YE_GRY.73.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
-
-# 	fire_only_once = yes
-# 	is_triggered_only = no
-
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.73.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.73.T:0 ""
-#  YE_GRY.73.D:0 ""
-#  YE_GRY.73.a:0 ""
-
-# country_event = { #74
-# 	id = YE_GRY.74
-# 	title = YE_GRY.74.T
-# 	desc = YE_GRY.74.D
-# 	picture = BAD_WITH_MONARCH_eventPicture
-
-# 	fire_only_once = yes
-# 	is_triggered_only = no
-
-# 	trigger = {
-# 	}
-# 	immediate = {
-# 	}
-# 	option = {
-# 		name = YE_GRY.74.a
-# 		ai_chance = { factor = 1 }
-# 	}
-# }
-#  YE_GRY.74.T:0 ""
-#  YE_GRY.74.D:0 ""
-#  YE_GRY.74.a:0 ""
+	trigger = {
+	}
+	immediate = {
+	}
+	option = {
+		name = YE_GRY.74.a
+		ai_chance = { factor = 1 }
+		add_prestige = -10
+		clr_country_flag = YE_Y20_in_pirate_war_flag
+	}
+}
 
 # country_event = { #75
 # 	id = YE_GRY.75
@@ -3853,6 +3996,446 @@ province_event = { #62 香檀珠
 #  YE_GRY.80.T:0 ""
 #  YE_GRY.80.D:0 ""
 #  YE_GRY.80.a:0 ""
+
+# country_event = { #81
+# 	id = YE_GRY.81
+# 	title = YE_GRY.81.T
+# 	desc = YE_GRY.81.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.81.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.81.T:0 ""
+#  YE_GRY.81.D:0 ""
+#  YE_GRY.81.a:0 ""
+
+# country_event = { #82
+# 	id = YE_GRY.82
+# 	title = YE_GRY.82.T
+# 	desc = YE_GRY.82.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.82.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.82.T:0 ""
+#  YE_GRY.82.D:0 ""
+#  YE_GRY.82.a:0 ""
+
+# country_event = { #83
+# 	id = YE_GRY.83
+# 	title = YE_GRY.83.T
+# 	desc = YE_GRY.83.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.83.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.83.T:0 ""
+#  YE_GRY.83.D:0 ""
+#  YE_GRY.83.a:0 ""
+
+# country_event = { #84
+# 	id = YE_GRY.84
+# 	title = YE_GRY.84.T
+# 	desc = YE_GRY.84.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.84.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.84.T:0 ""
+#  YE_GRY.84.D:0 ""
+#  YE_GRY.84.a:0 ""
+
+# country_event = { #85
+# 	id = YE_GRY.85
+# 	title = YE_GRY.85.T
+# 	desc = YE_GRY.85.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.85.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.85.T:0 ""
+#  YE_GRY.85.D:0 ""
+#  YE_GRY.85.a:0 ""
+
+# country_event = { #86
+# 	id = YE_GRY.86
+# 	title = YE_GRY.86.T
+# 	desc = YE_GRY.86.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.86.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.86.T:0 ""
+#  YE_GRY.86.D:0 ""
+#  YE_GRY.86.a:0 ""
+
+# country_event = { #87
+# 	id = YE_GRY.87
+# 	title = YE_GRY.87.T
+# 	desc = YE_GRY.87.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.87.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.87.T:0 ""
+#  YE_GRY.87.D:0 ""
+#  YE_GRY.87.a:0 ""
+
+# country_event = { #88
+# 	id = YE_GRY.88
+# 	title = YE_GRY.88.T
+# 	desc = YE_GRY.88.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.88.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.88.T:0 ""
+#  YE_GRY.88.D:0 ""
+#  YE_GRY.88.a:0 ""
+
+# country_event = { #89
+# 	id = YE_GRY.89
+# 	title = YE_GRY.89.T
+# 	desc = YE_GRY.89.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.89.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.89.T:0 ""
+#  YE_GRY.89.D:0 ""
+#  YE_GRY.89.a:0 ""
+
+# country_event = { #90
+# 	id = YE_GRY.90
+# 	title = YE_GRY.90.T
+# 	desc = YE_GRY.90.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.90.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.90.T:0 ""
+#  YE_GRY.90.D:0 ""
+#  YE_GRY.90.a:0 ""
+
+# country_event = { #91
+# 	id = YE_GRY.91
+# 	title = YE_GRY.91.T
+# 	desc = YE_GRY.91.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.91.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.91.T:0 ""
+#  YE_GRY.91.D:0 ""
+#  YE_GRY.91.a:0 ""
+
+# country_event = { #92
+# 	id = YE_GRY.92
+# 	title = YE_GRY.92.T
+# 	desc = YE_GRY.92.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.92.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.92.T:0 ""
+#  YE_GRY.92.D:0 ""
+#  YE_GRY.92.a:0 ""
+
+# country_event = { #93
+# 	id = YE_GRY.93
+# 	title = YE_GRY.93.T
+# 	desc = YE_GRY.93.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.93.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.93.T:0 ""
+#  YE_GRY.93.D:0 ""
+#  YE_GRY.93.a:0 ""
+
+# country_event = { #94
+# 	id = YE_GRY.94
+# 	title = YE_GRY.94.T
+# 	desc = YE_GRY.94.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.94.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.94.T:0 ""
+#  YE_GRY.94.D:0 ""
+#  YE_GRY.94.a:0 ""
+
+# country_event = { #95
+# 	id = YE_GRY.95
+# 	title = YE_GRY.95.T
+# 	desc = YE_GRY.95.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.95.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.95.T:0 ""
+#  YE_GRY.95.D:0 ""
+#  YE_GRY.95.a:0 ""
+
+# country_event = { #96
+# 	id = YE_GRY.96
+# 	title = YE_GRY.96.T
+# 	desc = YE_GRY.96.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.96.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.96.T:0 ""
+#  YE_GRY.96.D:0 ""
+#  YE_GRY.96.a:0 ""
+
+# country_event = { #97
+# 	id = YE_GRY.97
+# 	title = YE_GRY.97.T
+# 	desc = YE_GRY.97.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.97.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.97.T:0 ""
+#  YE_GRY.97.D:0 ""
+#  YE_GRY.97.a:0 ""
+
+# country_event = { #98
+# 	id = YE_GRY.98
+# 	title = YE_GRY.98.T
+# 	desc = YE_GRY.98.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.98.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.98.T:0 ""
+#  YE_GRY.98.D:0 ""
+#  YE_GRY.98.a:0 ""
+
+# country_event = { #99
+# 	id = YE_GRY.99
+# 	title = YE_GRY.99.T
+# 	desc = YE_GRY.99.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.99.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.99.T:0 ""
+#  YE_GRY.99.D:0 ""
+#  YE_GRY.99.a:0 ""
+
+# country_event = { # 100
+# 	id = YE_GRY.100
+# 	title = YE_GRY.100.T
+# 	desc = YE_GRY.100.D
+# 	picture = BAD_WITH_MONARCH_eventPicture
+
+# 	fire_only_once = yes
+# 	is_triggered_only = no
+
+# 	trigger = {
+# 	}
+# 	immediate = {
+# 	}
+# 	option = {
+# 		name = YE_GRY.100.a
+# 		ai_chance = { factor = 1 }
+# 	}
+# }
+#  YE_GRY.100.T:0 ""
+#  YE_GRY.100.D:0 ""
+#  YE_GRY.100.a:0 ""
 
 # 瓜分烟心
 # 蛰龙戟-大矛机关枪

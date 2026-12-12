@@ -260,7 +260,7 @@ YE_baiyi_3 = {
 		provinces_to_highlight = { }
 
 		trigger = { 
-			is_subject = no
+			is_year = 1446
 		}
 
 		effect = { 

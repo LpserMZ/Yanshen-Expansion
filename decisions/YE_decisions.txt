@@ -1336,82 +1336,56 @@ country_decisions = {
 		}
 	}
 
-	# NTF_start_and_setting = { # 阳洲贸易船队-启动与设置
-	# 	major = yes
-	# 	potential = {
-	# 		OR = {
-	# 			4879 = { 
-	# 				has_province_flag = NTF_origin_flag 
-	# 				owned_by = ROOT 
-	# 			}
-	# 			4884 = { 
-	# 				has_province_flag = NTF_origin_flag 
-	# 				owned_by = ROOT 
-	# 			}
-	# 		}
-	# 	}
-	# 	allow = {
-	# 		custom_trigger_tooltip = {
-	# 			tooltip = NTF_start_and_setting_trigger_1_tooltip
-	# 			OR = {
-	# 				4879 = { 
-	# 					has_province_flag = NTF_origin_flag 
-	# 					owned_by = ROOT 
-	# 				}
-	# 				4884 = { 
-	# 					has_province_flag = NTF_origin_flag 
-	# 					owned_by = ROOT 
-	# 				}
-	# 			}
-	# 		}
-	# 		custom_trigger_tooltip = {
-	# 			tooltip = NTF_start_and_setting_trigger_2_tooltip
-	# 			OR = {
-	# 				NOT = { has_global_flag = NTF_in_progress_gflag }
-	# 				had_global_flag = {
-	# 					flag = NTF_in_progress_gflag
-	# 					days = 3650
-	# 				}
-	# 			}
-	# 		}	
+	NTF_start_and_setting = { # 阳洲贸易船队-启动与设置
+		major = yes
+		potential = {
+			ai = no
+			OR = {
+				4879 = { 
+					has_province_flag = NTF_origin_flag 
+					owned_by = ROOT 
+				}
+				4884 = { 
+					has_province_flag = NTF_origin_flag 
+					owned_by = ROOT 
+				}
+			}
+		}
+		allow = {
+			ai = no
+			custom_trigger_tooltip = {
+				tooltip = NTF_start_and_setting_trigger_1_tooltip
+				OR = {
+					4879 = { 
+						has_province_flag = NTF_origin_flag 
+						owned_by = ROOT 
+					}
+					4884 = { 
+						has_province_flag = NTF_origin_flag 
+						owned_by = ROOT 
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = NTF_start_and_setting_trigger_2_tooltip
+				OR = {
+					NOT = { has_global_flag = NTF_in_progress_gflag }
+					had_global_flag = {
+						flag = NTF_in_progress_gflag
+						days = 3650
+					}
+				}
+			}	
 
-	# 	}
-	# 	effect = {
-	# 		country_event = { id = YE_NTF.2 }
-	# 	}
-	# 	ai_will_do = {
-	# 		factor = 100
-	# 	}
-	# 	NTF_start_and_setting_title:0 "阳洲贸易船队,启航！"
-	# 	NTF_start_and_setting_desc:0 "文本"
-	# 	#NTF_start_and_setting_tooltip:0 ""
-	# 	NTF_start_and_setting_trigger_1_tooltip:0 "阳洲贸易船队启航地由我国拥有"
-	# 	NTF_start_and_setting_trigger_2_tooltip:0 "十年内此决议只能启用一次"
-	# }
+		}
+		effect = {
+			country_event = { id = YE_NTF.2 }
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
 
-	# <decision> = {
-	# 	major = no
-	# 	potential = {
-	# 		has_ruler_flag = 
-	# 	}
-	# 	allow = {
-	# 		NOT = {
-	# 			has_country_modifier = YE_lanjinhui_ruler_action_cooldown_modifier
-	# 		}
-	# 	}
-	# 	effect = {
-	# 		add_ruler_modifier = {
-	# 			name = YE_lanjinhui_ruler_action_cooldown_modifier
-	# 			duration = 1825
-	# 		}
-	# 	}
-	# 	ai_will_do = {
-	# 		factor = 0
-	# 	}
-	# 	_title:0 ""
-	# 	_desc:0 ""
-	# 	_tooltip:0 ""
-	# }
 	# <decision> = {
 	# 	major = no
 	# 	potential = {

@@ -14,3 +14,8 @@ YE_ljh_tonleipai_bad_with_monarches = {
 	yearly_decay = 5
 	min = -50
 }
+
+YE_fear_arises = {
+	opinion = -50
+	yearly_decay = 2.5
+}
